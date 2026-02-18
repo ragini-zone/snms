@@ -1,0 +1,54 @@
+{% extends 'dashboard.html' %}
+
+{% block title %}
+<title>View All Files</title>
+{% endblock %}
+
+{% block addcss %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='viewallnotes.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="text-center mb-4">📚 All Files</h2>
+
+        {% if files %}
+        <table class="table table-bordered table-hover">
+            <thead class="table-primary">
+                <tr>
+                    <th>File Id</th>
+                    <th>Filename</th>
+                    <th>Created AT</th>
+                    <th>View</th>
+                    <th>Download</th>
+                    <th>Delete</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in files %}
+                <tr>
+                    <td>{{ f[0] }}</td>
+                    <td>{{ f[1] }}</td>
+                    <td>{{ f[2] }}</td>
+
+                    <td><a href="{{url_for('viewfile',fid=f[0])}}">View</a></td>
+                    <td><a href="{{url_for('downloadfile',fid=f[0])}}">Download</a></td>
+                    <td><a href="{{url_for('deletefile',fid=f[0])}}">Delete</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <div class="alert alert-warning text-center">
+                No files available.
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

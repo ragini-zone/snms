@@ -1,0 +1,65 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #cbd1eb, #e4daed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #cb0c0c56;
+}
+
+.welcome-container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 50px 60px;
+    border-radius: 12px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.welcome-container h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.welcome-container p {
+    font-size: 16px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.login-btn {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.register-btn {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
